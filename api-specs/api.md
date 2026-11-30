@@ -16,6 +16,7 @@
 | [API-COURSE-2](./API-COURSE-2.md) | 여행 코스 조회 | `GET` | `/api/courses/{courseId}` |
 | [API-COURSE-3](./API-COURSE-3.md) | 여행 코스 목록 조회 | `GET` | `/api/courses` |
 | [API-COURSE-4](./API-COURSE-4.md) | 여행 코스 삭제 | `DELETE` | `/api/courses/{courseId}` |
+| [API-JOB-1](./API-JOB-1.md) | 취향 분석·코스 생성 SSE 재연결 | `GET` | `/api/users/me/jobs/{jobId}/events` |
 | [API-LOC-1](./API-LOC-1.md) | 국가 전체 목록 조회 | `GET` | `/api/locations/countries` |
 | [API-LOC-2](./API-LOC-2.md) | 국가별 도시 전체 목록 조회 | `GET` | `/api/locations/cities` |
 | [API-LOC-3](./API-LOC-3.md) | 국가·도시 키워드 검색 | `GET` | `/api/locations/search` |
@@ -37,7 +38,6 @@
 | [API-USER-2](./API-USER-2.md) | 회원탈퇴 | `DELETE` | `/api/users/me` |
 | [API-USER-3](./API-USER-3.md) | 내 언어 설정 조회 | `GET` | `/api/users/me/language` |
 | [API-USER-4](./API-USER-4.md) | 내 언어 설정 변경 | `POST` | `/api/users/me/language` |
-| [~~API-PLACE-1~~](./~~API-PLACE-1~~.md) | 여행 장소 조회 | `GET` | `/api/places/{placeId}` |
 
 ---
 

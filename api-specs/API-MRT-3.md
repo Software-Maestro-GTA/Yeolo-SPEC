@@ -12,9 +12,9 @@
 
 ### Header
 {
-  "Authorization": "Bearer {accessToken}",
-  "Accept-Language": "ko",
-  "X-App-Version": "{appVersion}"
+  "Authorization": "Bearer {accessToken}",
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
 }
 
 ### Path Params
@@ -39,24 +39,24 @@
 ### 성공 응답 (Status 200)
 ```json
 {
-  "status": 200,
-  "message": "숙소 조회 성공",
-  "data": {
-    "items": [
-      {
-        "itemName": "숙소 이름 예시",
-        "productUrl": "[https://accommodation.myrealtrip.com/union/products/example](https://accommodation.myrealtrip.com/union/products/example)",
-        "salePrice": 120000,
-        "imageUrl": null,
-        "starRating": 4,
-        "reviewScore": 4.5,
-        "reviewCount": 120
-      }
-    ],
-    "page": 1,
-    "totalCount": 1,
-    "hasMore": false
-  }
+  "status": 200,
+  "message": "숙소 조회 성공",
+  "data": {
+    "items": [
+      {
+        "itemName": "숙소 이름 예시",
+        "productUrl": "[https://accommodation.myrealtrip.com/union/products/example](https://accommodation.myrealtrip.com/union/products/example)",
+        "salePrice": 120000,
+        "imageUrl": null,
+        "starRating": 4,
+        "reviewScore": 4.5,
+        "reviewCount": 120
+      }
+    ],
+    "page": 1,
+    "totalCount": 1,
+    "hasMore": false
+  }
 }
 ```
 
@@ -72,9 +72,9 @@
 ### 실패 응답
 ```json
 {
-  "status": 400,
-  "message": "요청 값을 확인해주세요.",
-  "data": null
+  "status": 400,
+  "message": "요청 값을 확인해주세요.",
+  "data": null
 }
 ```
 

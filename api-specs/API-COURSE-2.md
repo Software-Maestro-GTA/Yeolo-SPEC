@@ -12,9 +12,9 @@
 
 ### Header
 {
-"Authorization": "Bearer {accessToken}",
-"Accept-Language": "ko",
-"X-App-Version": "{appVersion}"
+  "Authorization": "Bearer {accessToken}",
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
 }
 
 ### Path Params
@@ -67,7 +67,7 @@
                   "longitude": "number",
                 },
                 "transportToNext": {
-                  "type": "walking | transit | driving | taxi | none",
+                  "type": "walking | transit | driving | taxi | unknown | none",
                   "distance": "number|null",
                   "minutes": "number|null",
                   "cost": "number|null",
@@ -100,6 +100,14 @@
 ```
 
 ## 4. 상세 내용 및 예외 케이스
+
+## 서버 경로 검증을 생략하는 코스 응답
+
+- 날짜별 `sequence`, `place.googlePlaceId`, `place.latitude`, `place.longitude`로 방문 순서와 지도 위치를 전달합니다.
+- 다음 장소가 있고 이동 경로를 확인하지 않은 구간은 `transportToNext.type`을 `unknown`으로 반환합니다. `distance`, `minutes`, `memo`, `cost`는 모두 `null`입니다.
+- 날짜별 마지막 방문지는 `transportToNext.type`을 `none`으로 반환합니다. 기존에 저장된 코스의 이동 수단·거리·시간·교통비·안내를 조회할 때는 저장된 값을 사용합니다.
+
+## 이전 응답 예시
 
 ```json
 {

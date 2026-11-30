@@ -12,10 +12,10 @@
 
 ### Header
 {
-  "Authorization": "Bearer {accessToken}",
-  "Content-Type": "application/json",
-  "Accept-Language": "ko",
-  "X-App-Version": "{appVersion}"
+  "Authorization": "Bearer {accessToken}",
+  "Content-Type": "application/json",
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
 }
 
 ### Path Params
@@ -27,11 +27,11 @@
 ### Request Body
 ```json
 {
-  "depAirportCd": "ICN",
-  "arrAirportCd": "NRT",
-  "depDate": "2026-12-10",
-  "arrDate": "2026-12-12",
-  "adult": 2
+  "depAirportCd": "ICN",
+  "arrAirportCd": "NRT",
+  "depDate": "2026-12-10",
+  "arrDate": "2026-12-12",
+  "adult": 2
 }
 ```
 
@@ -40,11 +40,11 @@
 ### 성공 응답 (Status 200)
 ```json
 {
-  "status": 200,
-  "message": "항공 검색 링크 생성 성공",
-  "data": {
-    "url": "[https://myrealt.rip/example](https://myrealt.rip/example)"
-  }
+  "status": 200,
+  "message": "항공 검색 링크 생성 성공",
+  "data": {
+    "url": "[https://myrealt.rip/example](https://myrealt.rip/example)"
+  }
 }
 ```
 
@@ -60,9 +60,9 @@
 ### 실패 응답
 ```json
 {
-  "status": 400,
-  "message": "요청 값을 확인해주세요.",
-  "data": null
+  "status": 400,
+  "message": "요청 값을 확인해주세요.",
+  "data": null
 }
 ```
 

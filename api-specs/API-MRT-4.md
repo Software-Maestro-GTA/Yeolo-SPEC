@@ -12,9 +12,9 @@
 
 ### Header
 {
-  "Authorization": "Bearer {accessToken}",
-  "Accept-Language": "ko",
-  "X-App-Version": "{appVersion}"
+  "Authorization": "Bearer {accessToken}",
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
 }
 
 ### Path Params
@@ -36,24 +36,24 @@
 ### 성공 응답 (Status 200)
 ```json
 {
-  "status": 200,
-  "message": "투어·티켓 검색 성공",
-  "data": {
-    "items": [
-      {
-        "itemName": "투어·티켓 이름 예시",
-        "productUrl": "[https://experiences.myrealtrip.com/products/example](https://experiences.myrealtrip.com/products/example)",
-        "salePrice": 30000,
-        "imageUrl": null,
-        "description": "상품 설명 예시",
-        "reviewScore": 4.7,
-        "reviewCount": 80
-      }
-    ],
-    "page": 1,
-    "totalCount": 1,
-    "hasMore": false
-  }
+  "status": 200,
+  "message": "투어·티켓 검색 성공",
+  "data": {
+    "items": [
+      {
+        "itemName": "투어·티켓 이름 예시",
+        "productUrl": "[https://experiences.myrealtrip.com/products/example](https://experiences.myrealtrip.com/products/example)",
+        "salePrice": 30000,
+        "imageUrl": null,
+        "description": "상품 설명 예시",
+        "reviewScore": 4.7,
+        "reviewCount": 80
+      }
+    ],
+    "page": 1,
+    "totalCount": 1,
+    "hasMore": false
+  }
 }
 ```
 
@@ -69,9 +69,9 @@
 ### 실패 응답
 ```json
 {
-  "status": 400,
-  "message": "요청 값을 확인해주세요.",
-  "data": null
+  "status": 400,
+  "message": "요청 값을 확인해주세요.",
+  "data": null
 }
 ```
 

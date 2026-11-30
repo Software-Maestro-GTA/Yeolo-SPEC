@@ -12,10 +12,10 @@
 
 ### Header
 {
-  "Authorization": "Bearer {accessToken}",
-  "Content-Type": "application/json",
-  "Accept-Language": "ko",
-  "X-App-Version": "{appVersion}"
+  "Authorization": "Bearer {accessToken}",
+  "Content-Type": "application/json",
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
 }
 
 ### Path Params
@@ -27,7 +27,7 @@
 ### Request Body
 ```json
 {
-  "targetUrl": "[https://experiences.myrealtrip.com/products/example](https://experiences.myrealtrip.com/products/example)"
+  "targetUrl": "[https://experiences.myrealtrip.com/products/example](https://experiences.myrealtrip.com/products/example)"
 }
 ```
 
@@ -36,11 +36,11 @@
 ### 성공 응답 (Status 200)
 ```json
 {
-  "status": 200,
-  "message": "상품 제휴 링크 생성 성공",
-  "data": {
-    "url": "[https://myrealt.rip/example](https://myrealt.rip/example)"
-  }
+  "status": 200,
+  "message": "상품 제휴 링크 생성 성공",
+  "data": {
+    "url": "[https://myrealt.rip/example](https://myrealt.rip/example)"
+  }
 }
 ```
 
@@ -56,9 +56,9 @@
 ### 실패 응답
 ```json
 {
-  "status": 400,
-  "message": "요청 값을 확인해주세요.",
-  "data": null
+  "status": 400,
+  "message": "요청 값을 확인해주세요.",
+  "data": null
 }
 ```
 

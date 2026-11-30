@@ -12,9 +12,9 @@
 
 ### Header
 {
-  "Authorization": "Bearer {accessToken}",
-  "Accept-Language": "ko",
-  "X-App-Version": "{appVersion}"
+  "Authorization": "Bearer {accessToken}",
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
 }
 
 ### Path Params
@@ -33,17 +33,17 @@
 ### 성공 응답 (Status 200)
 ```json
 {
-  "status": 200,
-  "message": "쿠폰 정보 조회 성공",
-  "data": {
-    "coupons": [
-      {
-        "code": "EXAMPLE1000",
-        "minimumPrice": 50000,
-        "discount": 1000
-      }
-    ]
-  }
+  "status": 200,
+  "message": "쿠폰 정보 조회 성공",
+  "data": {
+    "coupons": [
+      {
+        "code": "EXAMPLE1000",
+        "minimumPrice": 50000,
+        "discount": 1000
+      }
+    ]
+  }
 }
 ```
 
@@ -56,9 +56,9 @@
 ### 실패 응답
 ```json
 {
-  "status": 500,
-  "message": "쿠폰 정보를 불러오지 못했습니다.",
-  "data": null
+  "status": 500,
+  "message": "쿠폰 정보를 불러오지 못했습니다.",
+  "data": null
 }
 ```
 

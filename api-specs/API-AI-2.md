@@ -12,9 +12,9 @@
 
 ### Header
 {
-"X-Internal-Api-Key": "{internalApiKey}",
-"Content-Type": "application/json",
-"Accept-Language": "ko"
+  "X-Internal-Api-Key": "{internalApiKey}",
+  "Content-Type": "application/json",
+  "Accept-Language": "ko"
 }
 
 ### Path Params
@@ -45,10 +45,7 @@
 ### 성공 응답 (Status 200)
 ```json
 event: progress
-data: {
-  "step": "GENERATING_ROUTE",
-  "message": "장소와 이동 순서를 구성 중입니다."
-}
+data: {"step": "string", "message": "string"}
 
 event: complete
 data: {
@@ -78,9 +75,9 @@ data: {
                 "category": "string",
                 "latitude": "number",
                 "longitude": "number"
-               },
+              },
               "transportToNext": {
-                "type": "walking | transit | driving | taxi | none",
+                "type": "walking | transit | driving | taxi | unknown | none",
                 "distance": "number|null",
                 "minutes": "number|null",
                 "memo": "string|null"
@@ -110,6 +107,19 @@ data: {
 ```
 
 ## 4. 상세 내용 및 예외 케이스
+
+## SSE 응답 사양
+
+- AI는 사용자에게 보여줄 진행 상황을 `progress` 이벤트로 전송합니다. `data`는 문자열 `step`과 화면에 표시할 문자열 `message`를 포함합니다.
+- `step`은 열린 문자열입니다. 분석 흐름에 따라 값과 개수, 순서가 달라질 수 있으며 같은 값이 반복될 수 있습니다. 성공 응답의 단계는 예시입니다.
+- BE는 각 `progress`를 수신하는 즉시 FE에 중계합니다. AI의 `complete`는 생성된 코스 데이터를 반환하는 내부 이벤트입니다. BE는 코스를 저장한 뒤 FE에 `courseId`로 완료를 알립니다.
+- AI가 실패 안내를 `progress`로 보내고 종료하는 경우, BE는 `complete` 없이 끝난 스트림을 실패로 처리해 공개 `error`를 전송합니다.
+
+## 서버 경로 검증을 생략하는 코스 응답
+
+- 날짜별 `sequence`, `place.googlePlaceId`, `place.latitude`, `place.longitude`로 방문 순서와 지도 위치를 전달합니다.
+- 다음 장소가 있고 이동 경로를 확인하지 않은 구간은 `transportToNext.type`을 `unknown`으로 반환합니다. `distance`, `minutes`, `memo`는 모두 `null`입니다.
+- 날짜별 마지막 방문지는 `transportToNext.type`을 `none`으로 반환합니다.
 
 ## 사진 출처 전용 응답 필드 (2026-10-02)
 
@@ -142,7 +152,7 @@ data: {
 }
 ```
 
-사진을 확보하지 못하면 이미지 URL은 기존처럼 빈 문자열이고 출처는 null입니다. 요청 본문, 엔드포인트, progress·complete 이벤트 이름과 progress의 step 계약은 그대로입니다. 이전 완료 응답에서 이 필드가 생략된 경우도 기본 null로 읽습니다.
+사진을 확보하지 못하면 이미지 URL은 기존처럼 빈 문자열이고 출처는 null입니다. 사진 출처 필드는 완료 응답에 적용합니다. 진행 단계는 위 SSE 응답 사양을 따릅니다. 이전 완료 응답에서 이 필드가 생략된 경우도 기본 null로 읽습니다.
 
 
 ### BE·FE 연결 사항

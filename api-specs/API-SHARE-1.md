@@ -12,10 +12,10 @@
 
 ### Header
 {
-"Authorization": "Bearer {accessToken}",
-"Content-Type": "application/json",
-"Accept-Language": "ko",
-"X-App-Version": "{appVersion}"
+  "Authorization": "Bearer {accessToken}",
+  "Content-Type": "application/json",
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
 }
 
 ### Path Params

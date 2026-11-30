@@ -12,7 +12,7 @@
 
 ### Header
 {
-"Accept-Language": "ko"
+  "Accept-Language": "ko"
 }
 
 ### Path Params

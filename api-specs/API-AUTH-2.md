@@ -12,9 +12,9 @@
 
 ### Header
 {
-"Content-Type": "application/json",
-"Accept-Language": "ko",
-"X-App-Version": "{appVersion}"
+  "Content-Type": "application/json",
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
 }
 
 ### Request Body

@@ -12,9 +12,9 @@
 
 ### Header
 {
-"Authorization": "Bearer {accessToken}",
-"Accept-Language": "ko",
-"X-App-Version": "{appVersion}"
+  "Authorization": "Bearer {accessToken}",
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
 }
 
 ### Request Body
@@ -27,29 +27,29 @@
 ### 성공 응답 (Status 200)
 ```json
 {
-  "status": "number",
-  "message": "string",
-  "data": {
-    "intro": "string",
-    "hashtags": [
-      "string"
-    ],
-    "types": [
-      {
-        "typeCode": "string",
-        "typeName": "string",
-        "lowName": "string",
-        "highName": "string",
-        "score": "number"
-      }
-    ],
-    "recommendCity": {
-      "countryName": "string",
-      "cityName": "string",
-      "imageUrl": "string",
-      "reason": "string"
-    }
-  }
+  "status": "number",
+  "message": "string",
+  "data": {
+    "intro": "string",
+    "hashtags": [
+      "string"
+    ],
+    "types": [
+      {
+        "typeCode": "string",
+        "typeName": "string",
+        "lowName": "string",
+        "highName": "string",
+        "score": "number"
+      }
+    ],
+    "recommendCity": {
+      "countryName": "string",
+      "cityName": "string",
+      "imageUrl": "string",
+      "reason": "string"
+    }
+  }
 }
 ```
 
@@ -62,9 +62,9 @@
 ### 실패 응답
 ```json
 {
-  "status": 404,
-  "message": "저장된 성향 프로필이 없습니다.",
-  "data": null
+  "status": 404,
+  "message": "저장된 성향 프로필이 없습니다.",
+  "data": null
 }
 ```
 

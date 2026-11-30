@@ -12,9 +12,9 @@
 
 ### Header
 {
-"Authorization": "Bearer {accessToken}",
-"Accept-Language": "ko",
-"X-App-Version": "{appVersion}"
+  "Authorization": "Bearer {accessToken}",
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
 }
 
 ### Path Params
@@ -33,11 +33,11 @@
 ### 성공 응답 (Status 200)
 ```json
 {
-"status": 200,
-"message": "언어 설정 조회 성공",
-"data": {
-"language": "ko"
-}
+  "status": 200,
+  "message": "언어 설정 조회 성공",
+  "data": {
+    "language": "ko"
+  }
 }
 ```
 
@@ -49,9 +49,9 @@
 ### 실패 응답
 ```json
 {
-"status": 401,
-"message": "인증이 필요합니다.",
-"data": null
+  "status": 401,
+  "message": "인증이 필요합니다.",
+  "data": null
 }
 ```
 

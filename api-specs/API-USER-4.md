@@ -12,10 +12,10 @@
 
 ### Header
 {
-"Authorization": "Bearer {accessToken}",
-"Content-Type": "application/json",
-"Accept-Language": "ko",
-"X-App-Version": "{appVersion}"
+  "Authorization": "Bearer {accessToken}",
+  "Content-Type": "application/json",
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
 }
 
 ### Path Params
@@ -27,7 +27,7 @@
 ### Request Body
 ```json
 {
-"language": "ko"
+  "language": "ko"
 }
 ```
 
@@ -36,11 +36,11 @@
 ### 성공 응답 (Status 200)
 ```json
 {
-"status": 200,
-"message": "언어 설정 변경 성공",
-"data": {
-"language": "ko"
-}
+  "status": 200,
+  "message": "언어 설정 변경 성공",
+  "data": {
+    "language": "ko"
+  }
 }
 ```
 
@@ -53,9 +53,9 @@
 ### 실패 응답
 ```json
 {
-"status": 400,
-"message": "지원하는 언어 코드를 입력해주세요.",
-"data": null
+  "status": 400,
+  "message": "지원하는 언어 코드를 입력해주세요.",
+  "data": null
 }
 ```
 

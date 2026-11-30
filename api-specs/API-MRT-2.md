@@ -12,9 +12,9 @@
 
 ### Header
 {
-  "Authorization": "Bearer {accessToken}",
-  "Accept-Language": "ko",
-  "X-App-Version": "{appVersion}"
+  "Authorization": "Bearer {accessToken}",
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
 }
 
 ### Path Params
@@ -36,17 +36,17 @@
 ### 성공 응답 (Status 200)
 ```json
 {
-  "status": 200,
-  "message": "숙박 지역 검색 성공",
-  "data": {
-    "regions": [
-      {
-        "regionId": 12345,
-        "name": "도쿄",
-        "subName": "일본"
-      }
-    ]
-  }
+  "status": 200,
+  "message": "숙박 지역 검색 성공",
+  "data": {
+    "regions": [
+      {
+        "regionId": 12345,
+        "name": "도쿄",
+        "subName": "일본"
+      }
+    ]
+  }
 }
 ```
 
@@ -62,9 +62,9 @@
 ### 실패 응답
 ```json
 {
-  "status": 400,
-  "message": "요청 값을 확인해주세요.",
-  "data": null
+  "status": 400,
+  "message": "요청 값을 확인해주세요.",
+  "data": null
 }
 ```
 

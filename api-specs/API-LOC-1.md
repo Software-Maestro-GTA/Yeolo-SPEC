@@ -12,8 +12,8 @@
 
 ### Header
 {
-"Accept-Language": "ko",
-"X-App-Version": "{appVersion}"
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
 }
 
 ### Path Params
@@ -32,15 +32,15 @@
 ### 성공 응답 (Status 200)
 ```json
 {
-  "status": 200,
-  "message": "국가 목록 조회 성공",
-  "data": {
-    "countries": [
-      {
-        "countryName": "string"
-      }
-    ]
-  }
+  "status": 200,
+  "message": "국가 목록 조회 성공",
+  "data": {
+    "countries": [
+      {
+        "countryName": "string"
+      }
+    ]
+  }
 }
 ```
 
@@ -51,9 +51,9 @@
 ### 실패 응답
 ```json
 {
-  "status": 500,
-  "message": "국가 목록 조회에 실패했습니다.",
-  "data": null
+  "status": 500,
+  "message": "내부 처리 오류가 발생했습니다.",
+  "data": null
 }
 ```
 
@@ -66,17 +66,16 @@
 
 ## 응답 규칙
 
-- `countries`: 서비스에 등록된 전체 국가 목록. 데이터가 없으면 `200`과 빈 배열을 반환한다.
-- `countryId`: 언어가 바뀌어도 동일한 국가 식별자.
-- `country`: 응답 언어에 맞는 국가 표시명.
-- 표시명 기준 오름차순으로 정렬하고, 국가 ID 기준 중복을 제거한다.
+- `data.countries`는 서비스에 등록된 전체 국가 목록이다. 데이터가 없으면 HTTP `200`과 빈 배열을 반환한다.
+- 각 항목의 `countryName`은 응답 언어에 맞는 국가 표시명이다.
+- 응답 언어의 국가 표시명 기준으로 오름차순 정렬한다.
 
 ## 화면 연결
 
 - 입력창을 열었을 때 국가 목록을 조회한다.
 - 기본 ‘전체’ 화면의 추천 항목과 인기 도시는 클라이언트에서 미리 선정하여 표시한다. 이 API는 인기 도시 선정 기능을 제공하지 않는다.
-- 국가를 선택하면 해당 `countryId`를 API-LOC-2에 전달한다.
+- 국가를 선택하면 해당 `countryName`을 [국가별 도시 전체 목록 조회](https://app.notion.com/p/d229034f35314303a1edf8dcfd66551d)의 `countryName` 쿼리 파라미터로 전달한다.
 
 ## 언어 정책
 
-기존 `Accept-Language` 헤더를 유지한다. 지원 언어 중 요청 우선순위에 맞는 언어를 적용하며, 헤더가 없거나 지원 언어가 매칭되지 않으면 서비스 기본 언어를 사용한다. 지원 언어 목록 및 기본값은 별도 확정한다. 국가 표시명과 응답 메시지에 적용하며, ID는 번역하지 않는다.
+국가·도시 표시명은 요청의 Bearer 토큰으로 확인한 사용자의 저장 언어, `Accept-Language`, 서비스 기본 언어 순으로 결정한다. 표시명은 `ko`와 `en`을 지원하며 기본 설정값은 `ko`다. 현재 공통 응답의 `message`는 한국어로 제공된다.

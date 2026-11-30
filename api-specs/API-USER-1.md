@@ -12,10 +12,10 @@
 
 ### Header
 {
-"Authorization": "Bearer {accessToken}",
-"Content-Type": "multipart/form-data",
-"Accept-Language": "ko",
-"X-App-Version": "{appVersion}"
+  "Authorization": "Bearer {accessToken}",
+  "Content-Type": "multipart/form-data",
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
 }
 
 ### Request Body
