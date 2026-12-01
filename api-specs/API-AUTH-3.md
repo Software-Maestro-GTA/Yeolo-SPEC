@@ -12,7 +12,6 @@
 
 ### Header
 {
-  "Authorization": "Bearer {refreshToken}",
   "Content-Type": "application/json",
   "Accept-Language": "ko",
   "X-App-Version": "{appVersion}"
@@ -53,3 +52,10 @@
 }
 ```
 
+## 4. 상세 내용 및 예외 케이스
+
+## 토큰 전달 및 갱신
+
+- JSON 본문의 `refreshToken`을 우선한다. 본문에 값이 없으면 `Authorization: Bearer {refreshToken}` 헤더로 전달할 수 있다. 갱신 토큰이 없거나 유효하지 않으면 HTTP `401`을 반환한다.
+- 성공 시 새 `accessToken`과 `refreshToken`을 함께 반환한다. 웹 세션은 두 토큰을 새 값으로 교체한다.
+- 앱과 웹의 독립 세션을 지원할 경우, BE의 갱신 토큰 저장과 회전 범위를 세션 단위로 보완한다.

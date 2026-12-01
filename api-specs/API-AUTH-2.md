@@ -48,7 +48,7 @@
     "accessToken": "string",
     "refreshToken": "string"
   }
-};
+}
 ```
 
 ### Error Codes
@@ -66,3 +66,11 @@
 }
 ```
 
+## 4. 상세 내용 및 예외 케이스
+
+## 웹 지원 조건
+
+- 웹 Apple 로그인을 제공할 때는 웹용 Services ID를 기존 기본 App ID와 연결하고, 웹 도메인과 HTTPS 콜백 URL을 Apple에 등록한다.
+- 리디렉션 방식의 Next.js 콜백은 Apple의 폼 POST를 받아 `state`를 검증한다. 인가 코드 교환 방식으로 BE를 호출할 때는 `POST /api/auth/apple`에 `code`와 등록된 `redirectUri`를 JSON으로 전달한다. 이 방식에서는 선택 필드 `idToken`을 생략한다.
+- 현재 BE는 단일 `APPLE_CLIENT_ID`로 인가 코드를 교환하고 ID 토큰의 `aud`를 검증한다. 앱용 App ID와 웹용 Services ID를 함께 지원할 때는 서버에 등록한 각 설정을 요청의 로그인 경로에 맞춰 선택하고, 해당 클라이언트 ID로 코드 교환과 토큰 검증을 수행하도록 BE를 보완해야 한다.
+[Apple 웹 설정](https://developer.apple.com/help/account/capabilities/configure-sign-in-with-apple-for-the-web) · [Apple 콜백 형식](https://developer.apple.com/documentation/signinwithapple/configuring-your-webpage-for-sign-in-with-apple)
