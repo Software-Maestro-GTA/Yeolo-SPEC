@@ -1,0 +1,89 @@
+# [API-JOB-2] 여행 코스 생성 SSE 재연결
+
+## 1. 기본 정보
+
+- **Method**: `GET`
+- **Endpoint**: `/api/courses/generation/{jobId}/events`
+- **통신 방식**: SSE
+- **인증 필요**: Y
+- **Success Status**: `200`
+
+## 2. Request 사양
+
+### Header
+{
+  "Authorization": "Bearer {accessToken}",
+  "Accept": "text/event-stream",
+  "Accept-Language": "ko",
+  "X-App-Version": "{appVersion}"
+}
+
+### Path Params
+{
+  "jobId": "string(UUID)"
+}
+
+### Query Params
+{}
+
+### Request Body
+```json
+{}
+```
+
+## 3. Response 사양
+
+### 성공 응답 (Status 200)
+```json
+진행 중인 작업
+event: progress
+data: {"step": "string", "message": "string"}
+
+완료된 여행 코스 생성 작업
+event: complete
+data: {"status":200,"message":"여행 코스 생성 성공","data":{"courseId":"string(UUID)"}}
+```
+
+### Error Codes
+400: 잘못된 작업 ID 형식
+401: 인증 필요/토큰 만료
+404: 작업 없음/다른 사용자 소유/작업 종류 불일치/보존 기간 만료
+426: 지원하지 않는 앱 버전
+500: 스트림 시작 전 서버 오류
+
+### 실패 응답
+```json
+{
+  "status": 404,
+  "message": "재연결할 작업을 찾을 수 없습니다.",
+  "data": null
+}
+```
+
+## 4. 상세 내용 및 예외 케이스
+
+앱 재실행이나 네트워크 복구 후 기존 여행 코스 생성 작업의 SSE를 다시 구독합니다.
+
+
+## 재연결 동작
+
+- BE는 현재 로그인한 사용자의 여행 코스 생성 작업을 `jobId`로 조회합니다. 작업이 없거나, 다른 사용자의 소유이거나, 작업 종류가 다르거나, 조회 보존 기간이 지난 경우 HTTP `404`를 반환합니다.
+- 작업이 진행 중이면 최신 `progress`를 전송한 뒤 새 이벤트를 전달합니다. 작업이 종료된 경우 저장된 `complete` 또는 `error`를 한 번 전송하고 연결을 종료합니다. 구독 시작과 상태 전환이 겹쳐도 최종 이벤트를 전달해야 합니다.
+- FE 연결이 끊겨도 작업은 계속됩니다. GET은 기존 작업을 구독하며 AI 코스 생성과 외부 API 호출을 새로 시작하지 않습니다.
+- 재연결은 최신 상태를 복구하므로 이벤트 커서가 필요하지 않습니다. HTTP `404`이면 FE는 복구할 수 없음을 표시하고 자동으로 새 작업을 시작하지 않습니다. 종료 작업의 조회 보존 기간은 구현 시 확정합니다.
+
+## 시작 API 연동
+
+- FE는 [여행 코스 생성](https://app.notion.com/p/3911d7341cda80c199b9d9d93a725929)을 호출하기 전에 UUID를 만들어 앱 재실행 후에도 접근할 수 있도록 저장하고, 시작 POST의 `Idempotency-Key`에 보냅니다. 같은 값을 재연결 경로의 `jobId`로 사용합니다.
+- 시작 POST는 같은 사용자가 같은 키로 동일한 작업 종류와 본문을 보내면 기존 작업을 재사용합니다. 같은 키에 다른 작업 종류나 본문을 사용하면 HTTP `409`를 반환합니다.
+- `complete.data.courseId`는 저장이 끝난 결과의 UUID입니다. 완료 후 [여행 코스 조회](https://app.notion.com/p/3911d7341cda80758f86cfab0a09897c)로 해당 코스를 조회합니다.
+
+## SSE 응답
+
+- 연결이 성립하면 HTTP `200`과 `Content-Type: text/event-stream`으로 응답합니다.
+- `progress.data`의 형식은 `{ step: string, message: string }`입니다. BE 자체 진행 상태와 AI의 사용자용 메시지를 전달하며, `step`은 열린 문자열입니다.
+- `complete.data`는 `{ courseId: string(UUID) }`를 포함합니다. 스트림이 열린 뒤 작업이 실패하면 `error`를 반환합니다.
+```plain text
+event: error
+data: {"status":500,"message":"작업 처리 중 오류가 발생했습니다.","data":null}
+```

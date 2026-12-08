@@ -16,7 +16,8 @@
 | [API-COURSE-2](./API-COURSE-2.md) | 여행 코스 조회 | `GET` | `/api/courses/{courseId}` |
 | [API-COURSE-3](./API-COURSE-3.md) | 여행 코스 목록 조회 | `GET` | `/api/courses` |
 | [API-COURSE-4](./API-COURSE-4.md) | 여행 코스 삭제 | `DELETE` | `/api/courses/{courseId}` |
-| [API-JOB-1](./API-JOB-1.md) | 취향 분석·코스 생성 SSE 재연결 | `GET` | `/api/users/me/jobs/{jobId}/events` |
+| [API-JOB-1](./API-JOB-1.md) | 취향 분석 SSE 재연결 | `GET` | `/api/users/me/taste-profile/analysis/{jobId}/events` |
+| [API-JOB-2](./API-JOB-2.md) | 여행 코스 생성 SSE 재연결 | `GET` | `/api/courses/generation/{jobId}/events` |
 | [API-LOC-1](./API-LOC-1.md) | 국가 전체 목록 조회 | `GET` | `/api/locations/countries` |
 | [API-LOC-2](./API-LOC-2.md) | 국가별 도시 전체 목록 조회 | `GET` | `/api/locations/cities` |
 | [API-LOC-3](./API-LOC-3.md) | 국가·도시 키워드 검색 | `GET` | `/api/locations/search` |
