@@ -155,5 +155,21 @@ data: {
 
 - AI는 사용자에게 보여줄 진행 상황을 `progress` 이벤트로 전송합니다. `data`는 문자열 `step`과 화면에 표시할 문자열 `message`를 포함합니다.
 - `step`은 열린 문자열입니다. 분석 흐름에 따라 값과 개수, 순서가 달라질 수 있으며 같은 값이 반복될 수 있습니다. 성공 응답의 단계는 예시입니다.
-- BE는 각 `progress`를 수신하는 즉시 FE에 중계합니다. AI의 `complete`는 분석 결과를 반환하는 내부 이벤트입니다. BE는 분석 결과를 저장한 뒤 FE에 `tasteProfileId`로 완료를 알립니다.
-- AI 스트림 시작 이후 실패하면 `error`의 `data`에 `status`와 `message`를 담습니다. BE는 이를 공개 API의 오류 형식으로 변환합니다.
+- BE는 수신한 모든 사용자용 `progress`의 `step`과 `message`를 변환하거나 모아서 보내지 않고 즉시 FE에 그대로 전달합니다. 연결 유지용 주석은 진행 이력에 포함하지 않습니다.
+- AI의 `complete`는 내부 결과입니다. BE가 `tasteProfile`과 `summary`를 검증하고 저장한 뒤 [취향 분석](https://app.notion.com/p/3911d7341cda8028902ce908c0d10791)(API-PREF-3)의 `complete` 응답에서 `data`에는 `tasteProfileId`만 담습니다.
+- AI는 스트림이 열린 뒤 실패하면 `error`의 본문에 `status`와 `message`를 담습니다. BE는 AI의 `error`, `complete` 없이 끝난 스트림, 잘못된 결과 또는 저장 실패를 작업 실패로 처리합니다. FE 스트림이 열려 있으면 공개 `error`를 한 번 보낸 뒤 닫습니다.
+
+## 사진 전처리와 유효 건수
+
+- BE는 동의 확인과 중복 작업 판정을 마친 뒤, 역지오코딩 전에 기간·촬영 위치를 고려해 대표 사진을 최대 20건 선별합니다. 원본 이미지와 위도·경도는 AI에 보내지 않습니다.
+- BE는 Google Reverse Geocoding으로 `country`, `city`, `region`, `district`를 채웁니다. `placeName`은 `formatted_address`, `placeTypes`는 해당 주소의 `types`이며 유형이 없으면 `[]`입니다. Nearby Search와 Place Details는 호출하지 않습니다.
+- 각 항목에 `sourceImageId`와 촬영 시각으로 계산한 `timeContext`를 포함합니다. BE는 위치를 확인할 수 없는 기록을 제외하고 유효한 사진 **5~20건**을 `items`로 보냅니다. 요청 예시는 배열 원소 하나를 나타냅니다.
+- BE에서 유효한 사진이 5건 미만이면 AI를 호출하지 않습니다. AI도 중복 ID는 한 번만 세고 빈 ID, 잘못된 촬영 시각, 미상 주소를 제외한 뒤 5건 이상인지 확인합니다.
+
+## 사진 부족 오류 변환
+
+AI가 유효 건수 부족으로 HTTP 400 또는 SSE `error`의 `status: 400`을 반환하면 BE는 아래 공개 오류로 통일합니다. 다른 형식 오류와 구분합니다. FE 연결 전에는 HTTP 400으로 반환하고, 연결 후에는 SSE `error`의 본문으로 보냅니다.
+
+```json
+{"status":400,"message":"분석 가능한 이미지 메타데이터가 부족합니다.","data":null}
+```
