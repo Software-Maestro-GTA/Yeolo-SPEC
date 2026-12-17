@@ -12,9 +12,10 @@
 
 ### Header
 {
-  "Content-Type": "application/json",
-  "Accept-Language": "ko",
-  "X-App-Version": "{appVersion}"
+"Content-Type": "application/json",
+"Accept-Language": "ko",
+"X-Client-Platform": "{platform}",
+"X-App-Version": "{appVersion}"
 }
 
 ### Request Body
@@ -39,7 +40,7 @@
 ```
 
 ### Error Codes
-401: refresh token 만료/무효
+401: Refresh Token 누락·만료·무효·재사용 또는 종료된 세션
 426: 지원하지 않는 앱 버전
 500: 서버 오류
 
@@ -57,5 +58,23 @@
 ## 토큰 전달 및 갱신
 
 - JSON 본문의 `refreshToken`을 우선한다. 본문에 값이 없으면 `Authorization: Bearer {refreshToken}` 헤더로 전달할 수 있다. 갱신 토큰이 없거나 유효하지 않으면 HTTP `401`을 반환한다.
-- 성공 시 새 `accessToken`과 `refreshToken`을 함께 반환한다. 웹 세션은 두 토큰을 새 값으로 교체한다.
-- 앱과 웹의 독립 세션을 지원할 경우, BE의 갱신 토큰 저장과 회전 범위를 세션 단위로 보완한다.
+- 재발급은 로그인한 세션 한 개에만 적용한다. 갱신 전후의 `sid`는 같으며 Refresh Token의 `jti`와 저장된 해시는 바뀐다. 앱과 웹은 성공 응답의 두 토큰을 함께 교체한다. 같은 사용자의 다른 세션은 유지된다.
+- `X-Client-Platform`의 `{platform}`에는 요청 환경에 맞춰 `ios`, `android`, `web` 중 하나를 넣는다. `X-App-Version`은 앱에서만 보낸다. 세션은 검증한 Refresh Token의 `sub`와 `sid`로 찾는다.
+
+## 세션과 토큰 유효기간
+
+- Google·Apple 로그인에 성공할 때마다 BE가 새 세션 UUID를 발급한다. 같은 계정의 여러 기기와 브라우저가 동시에 로그인할 수 있다. 초기에는 동시 세션 수를 제한하지 않는다.
+- Access Token과 Refresh Token은 공통으로 계정 ID `sub`, 세션 ID `sid`, 용도 `type`을 가진다. 각 Refresh Token에 고유한 `jti`를 부여한다. FE는 세션 ID를 별도로 생성하거나 보낼 필요가 없다.
+- Access Token의 기본 수명은 발급 후 1시간, Refresh Token은 발급 후 14일이다. 갱신에 성공하면 새 Refresh Token의 만료 시각은 재발급 시각부터 14일로 연장된다.
+- `refresh_tokens.id`를 세션 ID로 사용한다. 사용자별로 여러 행을 허용하고 `user_id`에 일반 인덱스를 둔다. 로그인 플랫폼, 토큰 해시, 만료 시각을 세션별로 관리한다. 토큰 원문은 저장하지 않는다. 만료된 세션은 즉시 인증에서 제외하고 하루 한 번 정리한다.
+
+## 재발급 처리와 동시 요청
+
+1. BE는 토큰의 서명, 용도, 만료 시각과 사용자 상태를 검증한다. 활성 세션의 소유자와 만료 시각을 확인하고, 전달된 Refresh Token의 해시를 저장된 값과 대조한다.
+1. 동일 트랜잭션에서 해시를 검증하고 새 값으로 교체한다. 동일한 Refresh Token을 동시에 제출해도 한 요청만 성공한다. 이전 토큰 재사용, 잘못된 토큰, 만료 또는 폐기된 세션은 HTTP 401로 거절한다.
+1. [로그아웃](https://app.notion.com/p/3296a32f4fc348f1bbd1429b299fbdc4), [전체 기기 로그아웃](https://app.notion.com/p/4391d7341cda8160ad97ef3280fc0f75), [회원탈퇴](https://app.notion.com/p/722e73f1778d4cb6950db02d5c36a973)와 재발급이 겹쳐도 종료된 세션을 다시 생성하지 않는다. FE는 같은 세션의 갱신 요청을 하나로 합친다. 갱신이 401로 끝나면 해당 세션의 인증 정보를 지우고 재로그인을 안내한다.
+
+## 보호 API 공통 인증 기준
+
+- 매 요청에서 Access Token의 서명·용도·만료와 `sub`·`sid`에 대응하는 활성 사용자 및 세션을 확인한다. 세션 폐기 커밋 이후에는 해당 세션에서 발급한 모든 Access Token을 거절한다. SSE 재연결에도 같은 기준을 적용한다.
+- 독립 세션 전환 전에 발급한 `sid` 없는 토큰은 전환 시 만료 처리한다. 기존 사용자는 한 번 다시 로그인한다.

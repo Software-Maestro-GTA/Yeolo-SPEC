@@ -12,6 +12,7 @@
 | [API-AUTH-2](./API-AUTH-2.md) | Apple OAuth 로그인 | `POST` | `/api/auth/apple` |
 | [API-AUTH-3](./API-AUTH-3.md) | 토큰 재발급 | `POST` | `/api/auth/refresh` |
 | [API-AUTH-4](./API-AUTH-4.md) | 로그아웃 | `POST` | `/api/auth/logout` |
+| [API-AUTH-5](./API-AUTH-5.md) | 전체 기기 로그아웃 | `POST` | `/api/auth/logout-all` |
 | [API-COURSE-1](./API-COURSE-1.md) | 여행 코스 생성 | `POST` | `/api/courses` |
 | [API-COURSE-2](./API-COURSE-2.md) | 여행 코스 조회 | `GET` | `/api/courses/{courseId}` |
 | [API-COURSE-3](./API-COURSE-3.md) | 여행 코스 목록 조회 | `GET` | `/api/courses` |
